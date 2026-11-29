@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Deadlock Team Draft</title>
     <link rel="icon" href="icon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
 </head>
@@ -83,7 +83,7 @@
                     <h3 style="color:#aaa; margin-bottom: 10px;">BANY (Wybrano: <span id="ban-count">0</span>)</h3>
                     <label style="margin-bottom: 5px;">Zbanowane postacie:</label>
                     <input type="text" class="admin-search-input" placeholder="Szukaj..." oninput="filterAdminList('admin-bans', this.value)">
-                    <div id="admin-bans" class="admin-toggle-list" style="flex: 1; min-height: 160px;"></div>
+                    <div id="admin-bans" class="admin-toggle-list" style="height: 175px;"></div>
                 </div>
             </div>
             <button class="btn-box" style="margin-top: 20px; background-color: #ff4d4d; color: #fff; width: 100%; font-size: 24px; padding: 20px; font-weight: bold; cursor: pointer; border: none; border-radius: 8px;" onclick="submitAdminMix()">ZAPISZ MIX DO BAZY</button>
@@ -261,6 +261,6 @@
             </div>
         </div>
     </div>
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
