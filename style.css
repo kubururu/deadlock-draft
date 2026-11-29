@@ -142,6 +142,102 @@ body.brainrot-mode #hidden-king, body.brainrot-mode #archmother, body.brainrot-m
 
 body.modal-open { overflow: hidden; }
 
+.admin-search-input {
+    width: 100%;
+    padding: 6px 10px;
+    background: #1e1e24;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-bottom: 6px;
+    outline: none;
+}
+
+.admin-search-input:focus {
+    border-color: #888;
+}
+
+.admin-toggle-list {
+    width: 100%;
+    background: #1e1e24;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 4px;
+    padding: 5px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.admin-toggle-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 15px;
+    color: #ddd;
+    transition: background-color 0.15s, border-color 0.15s;
+    flex-shrink: 0;
+}
+
+.admin-toggle-item:hover {
+    background-color: #2b2b34;
+}
+
+.admin-toggle-item.selected {
+    background-color: rgba(0, 255, 136, 0.16);
+    border-color: #00ff88;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+#admin-lose-players .admin-toggle-item.selected,
+#admin-lose-heroes .admin-toggle-item.selected {
+    background-color: rgba(255, 77, 77, 0.18);
+    border-color: #ff4d4d;
+}
+
+#admin-key .admin-toggle-item.selected {
+    background-color: rgba(255, 215, 0, 0.18);
+    border-color: #ffd700;
+}
+
+#admin-bans .admin-toggle-item.selected {
+    background-color: rgba(255, 136, 77, 0.18);
+    border-color: #ff884d;
+}
+
+.admin-check {
+    opacity: 0;
+    font-weight: bold;
+    font-size: 14px;
+    margin-left: 8px;
+    flex-shrink: 0;
+}
+
+.admin-toggle-item.selected .admin-check {
+    opacity: 1;
+    color: #00ff88;
+}
+
+#admin-lose-players .admin-toggle-item.selected .admin-check,
+#admin-lose-heroes .admin-toggle-item.selected .admin-check {
+    color: #ff4d4d;
+}
+
+#admin-key .admin-toggle-item.selected .admin-check {
+    color: #ffd700;
+}
+
+#admin-bans .admin-toggle-item.selected .admin-check {
+    color: #ff884d;
+}
+
 @media (max-width: 900px) {
     body {
         flex-direction: column;

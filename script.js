@@ -160,6 +160,9 @@ function closeModal(id) {
         if(swapInterval) clearInterval(swapInterval);
         isFlipping = false;
     }
+    if(id === 'modal-admin') {
+        resetAdminForm();
+    }
     document.getElementById(id).classList.remove('active'); document.body.classList.remove('modal-open');
 }
 
@@ -169,6 +172,9 @@ function closeOnOutside(event) {
         if(event.target.id === 'modal-coinflip') {
             if(swapInterval) clearInterval(swapInterval);
             isFlipping = false;
+        }
+        if(event.target.id === 'modal-admin') {
+            resetAdminForm();
         }
         event.target.classList.remove('active'); document.body.classList.remove('modal-open');
     }
@@ -198,9 +204,67 @@ async function openAdminPanel() {
     document.getElementById('modal-admin').classList.add('active');
     document.body.classList.add('modal-open');
 
-    if(document.getElementById('admin-win-players').options.length === 0) {
+    if(document.getElementById('admin-win-players').children.length === 0) {
         await loadAdminData();
     }
+}
+
+function createAdminToggleItem(value, isSelected, onToggle) {
+    const item = document.createElement('div');
+    item.className = 'admin-toggle-item' + (isSelected ? ' selected' : '');
+    item.dataset.value = value;
+
+    const label = document.createElement('span');
+    label.textContent = value;
+
+    const check = document.createElement('span');
+    check.className = 'admin-check';
+    check.textContent = '✓';
+
+    item.appendChild(label);
+    item.appendChild(check);
+
+    item.addEventListener('click', () => {
+        item.classList.toggle('selected');
+        if (onToggle) onToggle();
+    });
+
+    return item;
+}
+
+function renderAdminToggleList(containerId, items, selectedValues, onToggle) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const selectedSet = new Set(selectedValues || []);
+    container.innerHTML = '';
+    items.forEach(val => {
+        container.appendChild(createAdminToggleItem(val, selectedSet.has(val), onToggle));
+    });
+}
+
+function filterAdminList(containerId, query) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const q = (query || '').trim().toLowerCase();
+    Array.from(container.children).forEach(item => {
+        const val = (item.dataset.value || '').toLowerCase();
+        item.style.display = val.includes(q) ? '' : 'none';
+    });
+}
+
+function resetAdminForm() {
+    const modal = document.getElementById('modal-admin');
+    if (!modal) return;
+    modal.querySelectorAll('.admin-toggle-item.selected').forEach(el => el.classList.remove('selected'));
+    modal.querySelectorAll('.admin-toggle-item').forEach(el => el.style.display = '');
+    modal.querySelectorAll('.admin-search-input').forEach(inp => inp.value = '');
+    const newPlayerInp = document.getElementById('admin-new-player');
+    if (newPlayerInp) newPlayerInp.value = '';
+    updateAdminCounts();
+    const mvp = document.getElementById('admin-mvp');
+    if (mvp) mvp.innerHTML = '';
+    const key = document.getElementById('admin-key');
+    if (key) key.innerHTML = '';
 }
 
 const defaultHeroes = [
@@ -229,24 +293,11 @@ async function loadAdminData() {
         }
         postacie.sort((a,b) => a.toLowerCase().localeCompare(b.toLowerCase()));
 
-        const winP = document.getElementById('admin-win-players');
-        const loseP = document.getElementById('admin-lose-players');
-        const winH = document.getElementById('admin-win-heroes');
-        const loseH = document.getElementById('admin-lose-heroes');
-        const bans = document.getElementById('admin-bans');
-
-        [winP, loseP, winH, loseH, bans].forEach(el => el.innerHTML = '');
-
-        gracze.forEach(g => {
-            winP.add(new Option(g, g));
-            loseP.add(new Option(g, g));
-        });
-
-        postacie.forEach(p => {
-            winH.add(new Option(p, p));
-            loseH.add(new Option(p, p));
-            bans.add(new Option(p, p));
-        });
+        renderAdminToggleList('admin-win-players', gracze, [], updateAdminCounts);
+        renderAdminToggleList('admin-lose-players', gracze, [], updateAdminCounts);
+        renderAdminToggleList('admin-win-heroes', postacie, [], updateAdminCounts);
+        renderAdminToggleList('admin-lose-heroes', postacie, [], updateAdminCounts);
+        renderAdminToggleList('admin-bans', postacie, [], updateAdminCounts);
     } catch(e) {
         alert("Błąd pobierania danych do panelu admina z bazy.");
         console.error(e);
@@ -262,33 +313,34 @@ function adminAddNewPlayer() {
     const winP = document.getElementById('admin-win-players');
     const loseP = document.getElementById('admin-lose-players');
 
-    const existing = Array.from(winP.options).map(o => o.value.toLowerCase());
+    const existing = Array.from(winP.querySelectorAll('.admin-toggle-item')).map(el => el.dataset.value.toLowerCase());
     if (existing.includes(name.toLowerCase())) {
         alert("Gracz '" + name + "' znajduje się już na liście!");
         return;
     }
 
-    winP.add(new Option(name, name));
-    loseP.add(new Option(name, name));
-
-    [winP, loseP].forEach(select => {
-        const selectedVals = Array.from(select.selectedOptions).map(o => o.value);
-        const opts = Array.from(select.options).map(o => o.value);
-        opts.sort((a,b) => a.toLowerCase().localeCompare(b.toLowerCase()));
-        select.innerHTML = '';
-        opts.forEach(val => {
-            const opt = new Option(val, val);
-            if (selectedVals.includes(val)) opt.selected = true;
-            select.add(opt);
-        });
+    ['admin-win-players', 'admin-lose-players'].forEach(listId => {
+        const container = document.getElementById(listId);
+        if (!container) return;
+        const selectedVals = getSelected(listId);
+        const vals = Array.from(container.querySelectorAll('.admin-toggle-item')).map(el => el.dataset.value);
+        vals.push(name);
+        vals.sort((a,b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+        renderAdminToggleList(listId, vals, selectedVals, updateAdminCounts);
+        const searchInput = container.previousElementSibling;
+        if (searchInput && searchInput.classList.contains('admin-search-input') && searchInput.value) {
+            filterAdminList(listId, searchInput.value);
+        }
     });
 
     input.value = '';
     alert("Dodano gracza '" + name + "' do listy! Możesz go teraz przypisać do wygranych lub przegranych.");
 }
 
-function getSelected(selectId) {
-    return Array.from(document.getElementById(selectId).selectedOptions).map(opt => opt.value);
+function getSelected(containerId) {
+    const el = document.getElementById(containerId);
+    if (!el) return [];
+    return Array.from(el.querySelectorAll('.admin-toggle-item.selected')).map(item => item.dataset.value);
 }
 
 function updateAdminCounts() {
@@ -322,12 +374,7 @@ function refreshAdminDropdowns() {
     }
 
     if (key) {
-        key.innerHTML = '';
-        allSelected.forEach(g => {
-            const opt = new Option(g, g);
-            if (prevKeys.includes(g)) opt.selected = true;
-            key.add(opt);
-        });
+        renderAdminToggleList('admin-key', allSelected, prevKeys, null);
     }
 }
 
@@ -400,14 +447,6 @@ async function submitAdminMix() {
 
         alert("SUKCES! Statystyki mixa zostały pomyślnie zaktualizowane w Firebase!");
         closeModal('modal-admin');
-
-        ['admin-win-players', 'admin-lose-players', 'admin-win-heroes', 'admin-lose-heroes', 'admin-bans'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.selectedIndex = -1;
-        });
-        updateAdminCounts();
-        if (document.getElementById('admin-mvp')) document.getElementById('admin-mvp').innerHTML = '';
-        if (document.getElementById('admin-key')) document.getElementById('admin-key').innerHTML = '';
     } catch(e) {
         console.error(e);
         alert("Wystąpił błąd podczas zapisu do bazy! Sprawdź konsolę.");

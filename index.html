@@ -53,17 +53,21 @@
             <div style="display: flex; gap: 20px;">
                 <div style="flex: 1; background: #2a2a32; padding: 15px; border-radius: 8px; display: flex; flex-direction: column;">
                     <h3 style="color:#00ff88; margin-bottom: 10px;">ZWYCIĘZCY (Wybrano: <span id="win-p-count">0</span>/6, <span id="win-h-count">0</span>/6)</h3>
-                    <label style="margin-bottom: 5px; font-size: 14px; color: #aaa;">Gracze (Ctrl/Cmd + klik by wybrać wielu):</label>
-                    <select id="admin-win-players" multiple style="width:100%; height: 160px; background:#1e1e24; color:white; border:1px solid #555; margin-bottom: 10px; font-size: 16px; padding: 5px;" onchange="updateAdminCounts()"></select>
+                    <label style="margin-bottom: 5px; font-size: 14px; color: #aaa;">Gracze:</label>
+                    <input type="text" class="admin-search-input" placeholder="Szukaj..." oninput="filterAdminList('admin-win-players', this.value)">
+                    <div id="admin-win-players" class="admin-toggle-list" style="height: 160px; margin-bottom: 10px;"></div>
                     <label style="margin-bottom: 5px; font-size: 14px; color: #aaa;">Postacie:</label>
-                    <select id="admin-win-heroes" multiple style="width:100%; height: 160px; background:#1e1e24; color:white; border:1px solid #555; font-size: 16px; padding: 5px;" onchange="updateAdminCounts()"></select>
+                    <input type="text" class="admin-search-input" placeholder="Szukaj..." oninput="filterAdminList('admin-win-heroes', this.value)">
+                    <div id="admin-win-heroes" class="admin-toggle-list" style="height: 160px;"></div>
                 </div>
                 <div style="flex: 1; background: #2a2a32; padding: 15px; border-radius: 8px; display: flex; flex-direction: column;">
                     <h3 style="color:#ff4d4d; margin-bottom: 10px;">PRZEGRANI (Wybrano: <span id="lose-p-count">0</span>/6, <span id="lose-h-count">0</span>/6)</h3>
                     <label style="margin-bottom: 5px; font-size: 14px; color: #aaa;">Gracze:</label>
-                    <select id="admin-lose-players" multiple style="width:100%; height: 160px; background:#1e1e24; color:white; border:1px solid #555; margin-bottom: 10px; font-size: 16px; padding: 5px;" onchange="updateAdminCounts()"></select>
+                    <input type="text" class="admin-search-input" placeholder="Szukaj..." oninput="filterAdminList('admin-lose-players', this.value)">
+                    <div id="admin-lose-players" class="admin-toggle-list" style="height: 160px; margin-bottom: 10px;"></div>
                     <label style="margin-bottom: 5px; font-size: 14px; color: #aaa;">Postacie:</label>
-                    <select id="admin-lose-heroes" multiple style="width:100%; height: 160px; background:#1e1e24; color:white; border:1px solid #555; font-size: 16px; padding: 5px;" onchange="updateAdminCounts()"></select>
+                    <input type="text" class="admin-search-input" placeholder="Szukaj..." oninput="filterAdminList('admin-lose-heroes', this.value)">
+                    <div id="admin-lose-heroes" class="admin-toggle-list" style="height: 160px;"></div>
                 </div>
             </div>
             <div style="display: flex; gap: 20px; margin-top: 20px;">
@@ -72,13 +76,14 @@
                     <button class="btn-box" onclick="refreshAdminDropdowns()" style="margin-bottom:15px; padding: 10px; font-size: 14px; background: #4da6ff; color: #fff; border:none; cursor: pointer;">Odśwież listę kandydatów do nagród</button>
                     <label style="margin-bottom: 5px;">MVP:</label>
                     <select id="admin-mvp" style="width:100%; padding:10px; background:#1e1e24; color:white; border:1px solid #555; margin-bottom: 15px; font-size: 16px;"></select>
-                    <label style="margin-bottom: 5px;">Key Players (wybierz maksymalnie dwóch z Ctrl):</label>
-                    <select id="admin-key" multiple style="width:100%; height: 65px; padding:5px; background:#1e1e24; color:white; border:1px solid #555; font-size: 16px;"></select>
+                    <label style="margin-bottom: 5px;">Key Players (maksymalnie dwóch):</label>
+                    <div id="admin-key" class="admin-toggle-list" style="height: 85px;"></div>
                 </div>
                 <div style="flex: 1; background: #2a2a32; padding: 15px; border-radius: 8px; display: flex; flex-direction: column;">
                     <h3 style="color:#aaa; margin-bottom: 10px;">BANY (Wybrano: <span id="ban-count">0</span>)</h3>
                     <label style="margin-bottom: 5px;">Zbanowane postacie:</label>
-                    <select id="admin-bans" multiple style="width:100%; flex: 1; background:#1e1e24; color:white; border:1px solid #555; font-size: 16px; padding: 5px;" onchange="updateAdminCounts()"></select>
+                    <input type="text" class="admin-search-input" placeholder="Szukaj..." oninput="filterAdminList('admin-bans', this.value)">
+                    <div id="admin-bans" class="admin-toggle-list" style="flex: 1; min-height: 160px;"></div>
                 </div>
             </div>
             <button class="btn-box" style="margin-top: 20px; background-color: #ff4d4d; color: #fff; width: 100%; font-size: 24px; padding: 20px; font-weight: bold; cursor: pointer; border: none; border-radius: 8px;" onclick="submitAdminMix()">ZAPISZ MIX DO BAZY</button>
