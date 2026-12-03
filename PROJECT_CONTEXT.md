@@ -14,6 +14,7 @@
   - wideo trybu zen/brainrot: `subway_surfers.mp4`, `gta5.mp4`, `satisfying.mp4`, `minecraft.mp4`
 - `.agent/rules/git-sync.md` — reguła nakazująca wykonanie `git pull` przed jakąkolwiek edycją plików.
 - `.agent/workflows/fajrant.md` — workflow aktualizujący `PROJECT_CONTEXT.md` i wypychający zmiany na GitHuba.
+- `.gitignore` — ignoruje plik `.DS_Store`.
 
 ## Aktualny stan funkcjonalny
 - **Draft drużyn (`#drop-hk`, `#drop-am`, `#drop-spec`)**: dodawanie i usuwanie zawodników, import/eksport listy ze schowka (oddzielonej przecinkami), przeciąganie tokenów (desktop oraz obsługa dotyku przez `initTouchDrag`), reset planszy (`resetDraft`), persystencja w `localStorage` (`draft_players`, `draft_counter`, `draft_souls`, `draft_nickname`).
@@ -24,7 +25,8 @@
 - **Tryb Zen (`toggleBrainrot`)**: przełączanie widoczności filmów w tle poprzez klasę `brainrot-mode`.
 
 ## Ostatnie zmiany
-- **2026-12-03**: Dodano konfigurację agenta (`.agent/rules/git-sync.md`, `.agent/workflows/fajrant.md`) oraz utworzono `PROJECT_CONTEXT.md`.
+- **2026-12-03**: Utworzono plik `.gitignore` z wpisem `.DS_Store`.
+- **2026-12-03 (`68cf64f`)**: Dodano konfigurację agenta (`.agent/rules/git-sync.md`, `.agent/workflows/fajrant.md`) oraz utworzono `PROJECT_CONTEXT.md`.
 - **2026-11-30 (`2733ac1`)**: Dodano wersjonowanie zasobów (`style.css?v=3`, `script.js?v=3`) i skorygowano wysokość listy `#admin-bans` w `index.html`.
 - **2026-11-30 (`7a8c4f6`)**: Przebudowano wybór graczy/postaci/banów/Key Playerów w panelu admina z `<select multiple>` na klikalne listy `.admin-toggle-list` z polami wyszukiwania (`.admin-search-input`) oraz dodano automatyczne czyszczenie formularza przy zamknięciu modala (`resetAdminForm()`).
 - **2026-11-20 (`2bb8919`)**: Wydzielono style i skrypty z `index.html` do osobnych plików `style.css` i `script.js`.
