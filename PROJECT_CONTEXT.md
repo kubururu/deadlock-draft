@@ -25,7 +25,8 @@
 - **Tryb Zen (`toggleBrainrot`)**: przełączanie widoczności filmów w tle poprzez klasę `brainrot-mode`.
 
 ## Ostatnie zmiany
-- **2026-12-03**: Utworzono plik `.gitignore` z wpisem `.DS_Store`.
+- **2026-12-03**: Dodano komentarz testowy `<!-- Test push -->` na górze pliku `index.html`.
+- **2026-12-03 (`5f2bcf6`)**: Utworzono plik `.gitignore` z wpisem `.DS_Store`.
 - **2026-12-03 (`68cf64f`)**: Dodano konfigurację agenta (`.agent/rules/git-sync.md`, `.agent/workflows/fajrant.md`) oraz utworzono `PROJECT_CONTEXT.md`.
 - **2026-11-30 (`2733ac1`)**: Dodano wersjonowanie zasobów (`style.css?v=3`, `script.js?v=3`) i skorygowano wysokość listy `#admin-bans` w `index.html`.
 - **2026-11-30 (`7a8c4f6`)**: Przebudowano wybór graczy/postaci/banów/Key Playerów w panelu admina z `<select multiple>` na klikalne listy `.admin-toggle-list` z polami wyszukiwania (`.admin-search-input`) oraz dodano automatyczne czyszczenie formularza przy zamknięciu modala (`resetAdminForm()`).
